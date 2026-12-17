@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demo Barber – cvičný web barbershopu</title>
+  <meta name="claude:search" content="Cvičný web vymyšleného barbershopu Demo Barber v černobílém stylu se zelenými tlačítky. Obsahuje ceník, otevírací dobu, střídající se galerii střihů, ukázkovou rezervaci termínu a přepínání šesti jazyků. Podobá se webu holičství nebo barber shopu.">
+  <meta name="description" content="Demo Barber – cvičný web vymyšleného barbershopu. Ceník, otevírací doba i rezervace jsou jen ukázka.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0b0b'/%3E%3Cpath d='M10 12 22 4v6L10 18zM10 22l12-8v6l-12 8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Golos+Text:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="hlavicka">
+    <a class="logo" href="#uvod">Demo Barber</a>
+    <!-- Seznam jazyků a překlady jsou v js/main.js -->
+    <div class="jazyky" id="jazyky">
+      <button class="jazyk" id="jazyk" type="button" aria-expanded="false" aria-controls="jazyky-seznam">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 2.8 4 6 4 9.5s-1 6.700-4 9.500c-3-2.800-4-6-4-9.500s1-6.700 4-9.500Z"/></svg>
+        <span id="jazyk-zkratka">CZ</span>
+      </button>
+      <ul class="jazyky-seznam" id="jazyky-seznam" aria-label="Jazyky"></ul>
+    </div>
+    <button class="menu-tlacitko"type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Hlavní menu">
+      <a href="#o-podniku"><svg class="menu-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l2 5.500H3ZM4.800 9.500V20h14.400V9.500M9.500 20v-6h5v6"/></svg>O podniku</a>
+      <a href="#tym"><svg class="menu-ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4.200 3.500-6.500 7.500-6.500s6.900 2.300 7.500 6.500"/></svg>Váš barber</a>
+      <a href="#galerie"><svg class="menu-ikona" viewBox="0 0 24 24" aria-hidden="true"><g class="menu-nuzky"><g transform="rotate(30 12.500 12)"><path d="M.5 13.200C3 10.600 5.500 10.300 8 10.300h7l3 1v1.900Z"/><circle cx="20.200" cy="12" r="2.500"/></g><g transform="matrix(1 0 0 -1 0 24) rotate(30 12.500 12)"><path d="M.5 13.200C3 10.600 5.500 10.300 8 10.300h7l3 1v1.900Z"/><circle cx="20.200" cy="12" r="2.500"/></g></g></svg>Cuts</a>
+      <a href="#cenik"><svg class="menu-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4.500v7l9 9 8-8-9-9h-7a1 1 0 0 0-1 1Z"/><circle cx="8" cy="8.500" r="1.200"/></svg>Ceník</a>
+      <a href="#hodnoceni" hidden><svg class="menu-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.8Z"/></svg>Hodnocení</a>
+      <a href="#kontakt"><svg class="menu-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H12l-4.500 4v-4h-3a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z"/></svg>Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="obsah">
+
+    <!-- ÚVOD: název, adresa, otevírací doba, mapa -->
+    <section class="uvod" id="uvod">
+      <div class="uvod-text">
+        <div>
+          <div class="profil">
+            <div class="profil-foto"><img src="images/barber-profil.jpg" width="480" height="480" alt="Barber při stříhání zákazníka"></div>
+            <h1><span class="slovo" data-text="Demo">Demo</span> <span class="slovo slovo-druhe" data-text="Barber">Barber</span></h1>
+          </div>
+          <p class="slogan">Moderní barbershop v centru Prahy.</p>
+          <!-- Odkazy s data-rezervace se přesměrují podle REZERVACE_URL v js/main.js -->
+          <a class="tlacitko tlacitko-uvod" href="#rezervace" data-rezervace>Rezervovat se</a>
+        </div>
+
+        <div class="uvod-info">
+          <div>
+            <h2>Kde nás najdete</h2>
+            <address>Ukázková 12<br>110 00 Praha 1</address>
+            <a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;destination=Praha" target="_blank" rel="noopener">Naplánovat trasu</a>
+            <p class="poznamka">Vymyšlená adresa</p>
+          </div>
+          <div>
+            <h2>Otevírací doba</h2>
+            <!-- UKÁZKOVÁ DATA. Při výměně za skutečná upravte text i data-od a data-do (formát 09:00)
+                 a smažte data-ukazka i poznámku pod tabulkou.
+                 data-dny: 1 = pondělí … 6 = sobota, 0 = neděle. Zavřeno = data-zavreno -->
+            <dl class="hodiny" data-ukazka>
+              <div data-dny="1,2,3,4,5" data-od="09:00" data-do="18:00"><dt>Po–Pá</dt><dd>9:00–18:00</dd></div>
+              <div data-dny="6" data-od="09:00" data-do="14:00"><dt>Sobota</dt><dd>9:00–14:00</dd></div>
+              <div data-dny="0" data-zavreno><dt>Neděle</dt><dd>Zavřeno</dd></div>
+            </dl>
+            <p class="poznamka">Ukázková data</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pruhy" aria-hidden="true"></div>
+
+      <div class="mapa">
+        <!-- Adresa mapy je v data-src, js/main.js ji zapne jen tam, kde se mapa smí načíst -->
+        <iframe data-src="https://www.google.com/maps?q=Praha&amp;z=13&amp;hl=cs&amp;output=embed" title="Mapa: Praha" allowfullscreen></iframe>
+        <!-- Náhrada, když stránka běží vložená v jiném webu, kde se mapa načíst nesmí (js/main.js) -->
+        <a class="mapa-odkaz" href="https://www.google.com/maps/search/?api=1&amp;query=Praha" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.300-7 11.500-7 11.500Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+          <span>Otevřít mapu</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sekce" id="o-podniku">
+      <div class="obal o-podniku">
+        <!-- Doplnit: fotka interiéru, od kdy podnik funguje a čím je jiný -->
+        <h2 class="odkryt nadpis-ikona">O podniku <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l2 5.500H3ZM4.800 9.500V20h14.400V9.500M9.500 20v-6h5v6"/></svg></h2>
+        <div class="odkryt">
+          <p class="uvodnik">Posadíte se, řeknete, co chcete, a o zbytek se postaráme.</p>
+          <p>Když si nejste jistí, poradíme vám podle typu vlasů i podle toho, kolik času jim ráno chcete věnovat.</p>
+        </div>
+        <!-- Fotky se střídají samy (js/main.js), stačí přidat nebo ubrat <img>. -->
+        <figure class="interier odkryt">
+          <div class="interier-okno">
+            <img class="aktivni" src="images/interier-1.jpg" width="960" height="640" alt="Barbershop s řadou křesel před zrcadly">
+            <img src="images/interier-2.jpg" width="960" height="640" alt="Hnědá kožená barberská křesla a plášť na věšáku" loading="lazy">
+            <img src="images/interier-3.jpg" width="960" height="640" alt="Černé kožené barberské křeslo" loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sekce sekce-navazuje" id="tym">
+      <div class="obal barber">
+        <img class="odkryt" src="images/barber.jpg" width="800" height="1000" alt="Barber zastřihává zákazníkovi vousy strojkem" loading="lazy">
+        <div class="odkryt">
+          <h2 class="nadpis-ikona">Váš barber <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4.200 3.500-6.500 7.500-6.500s6.900 2.300 7.500 6.500"/></svg></h2>
+          <p class="uvodnik">Marek</p>
+          <p>Mullet, taper fade a další střihy z jeho křesla najdete na Instagramu.</p>
+          <a class="trasa" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram (ukázka)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sekce sekce-navazuje" id="galerie">
+      <div class="obal">
+        <h2 class="odkryt nadpis-nuzky">Cuts
+          <svg class="nuzky" viewBox="0 8 48 32" aria-hidden="true">
+            <g class="nuzky-pul"><path d="M1 26.200C6 21.600 11 20.800 16 20.800H30L35 22.500V26.200Z"/><circle cx="40.500" cy="24" r="5"/></g>
+            <g transform="matrix(1 0 0 -1 0 48)"><g class="nuzky-pul"><path d="M1 26.200C6 21.600 11 20.800 16 20.800H30L35 22.500V26.200Z"/><circle cx="40.500" cy="24" r="5"/></g></g>
+            <circle class="nuzky-sroub" cx="25" cy="24" r="1.600"/>
+          </svg>
+        </h2>
+        <div class="galerie odkryt">
+          <button class="foto" type="button"><img src="images/strih-1.jpg" width="700" height="700" alt="Krátký střih s přechodem a vyholenou linkou na boku" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-2.jpg" width="700" height="700" alt="Kudrnaté vlasy s přechodem na krku, barber pracuje strojkem" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-4.jpg" width="700" height="700" alt="Přechod do ztracena na boku hlavy, barber dotahuje strojkem a hřebenem" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-5.jpg" width="700" height="700" alt="Vyčesaný střih s vysokým přechodem a upraveným plnovousem" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-6.jpg" width="700" height="700" alt="Klasický střih s přechodem na zátylku, pohled zezadu" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-7.jpg" width="700" height="700" alt="Černobílá fotka: střih s pěšinkou a přechodem, barber s hřebenem" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-8.jpg" width="700" height="700" alt="Kudrnaté vlasy s nízkým přechodem u ucha" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-9.jpg" width="700" height="700" alt="Krátký střih s přechodem v tmavém světle, pohled z boku" loading="lazy"></button>
+          <button class="foto" type="button"><img src="images/strih-10.jpg" width="700" height="700" alt="Klasický delší střih upravovaný hřebenem a strojkem" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sekce tmava" id="cenik">
+      <div class="obal cenik-obal">
+        <div class="odkryt">
+          <h2 class="nadpis-ikona">Ceník <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4.500v7l9 9 8-8-9-9h-7a1 1 0 0 0-1 1Z"/><circle cx="8" cy="8.500" r="1.200"/></svg></h2>
+          <p class="poznamka">Ukázková data, skutečné služby a ceny doplníme.</p>
+        </div>
+        <!-- UKÁZKOVÁ DATA: služby, délky i ceny jsou vymyšlené -->
+        <ul class="cenik odkryt">
+          <li><h3>Pánský střih</h3><span class="delka">45 min</span><span class="cena">500 Kč</span></li>
+          <li><h3>Střih a vousy</h3><span class="delka">60 min</span><span class="cena">700 Kč</span></li>
+          <li><h3>Úprava vousů</h3><span class="delka">30 min</span><span class="cena">300 Kč</span></li>
+          <li><h3>Holení břitvou</h3><span class="delka">30 min</span><span class="cena">350 Kč</span></li>
+          <li><h3>Dětský střih</h3><span class="delka">30 min</span><span class="cena">400 Kč</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- UKÁZKA: nic neodesílá. V ostrém provozu ji nahradí kalendář z rezervačního systému. -->
+    <section class="sekce seda" id="rezervace">
+      <div class="obal rezervace">
+        <div class="odkryt">
+          <h2 class="nadpis-ikona">Rezervace <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5.500h15a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1ZM3.500 10h17M8 3v5M16 3v5M8.500 15l2.500 2.500 4.500-4.500"/></svg></h2>
+          <p>Vyberte si službu, den a čas. Zabere to chvilku.</p>
+          <p class="ukazka">Ukázka: termíny nejsou skutečné a rezervace se nikam neodešle.</p>
+        </div>
+
+        <form id="rez-formular" autocomplete="off">
+          <fieldset>
+            <legend>Služba</legend>
+            <div class="volby volby-sluzby" id="rez-sluzby"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Den</legend>
+            <div class="volby volby-dny" id="rez-dny"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Čas</legend>
+            <p class="napoveda" id="rez-napoveda">Nejdřív vyberte den.</p>
+            <div class="volby volby-casy" id="rez-casy"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Kontakt na vás</legend>
+            <div class="pole">
+              <label>Jméno <input type="text" name="jmeno" required maxlength="60"></label>
+              <label>Telefon <input type="tel" name="telefon" required maxlength="20" pattern="[+]?[0-9 ]{9,}" title="Zadejte telefon, alespoň 9 číslic"></label>
+            </div>
+          </fieldset>
+          <div class="rez-konec">
+            <p id="rez-souhrn" aria-live="polite">Zatím nemáte vybraný termín.</p>
+            <button class="tlacitko" type="submit">Potvrdit rezervaci</button>
+          </div>
+        </form>
+
+        <div class="rez-hotovo" id="rez-hotovo" tabindex="-1" hidden>
+          <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1b7f4b"/><path d="m14 25 7 7 14-15" fill="none" stroke="#fff" stroke-width="4"/></svg>
+          <h3>Těšíme se na vás</h3>
+          <p id="rez-potvrzeni"></p>
+          <p class="ukazka">Tohle byla ukázka, žádná rezervace nevznikla.</p>
+          <button class="tlacitko" type="button" id="rez-znovu">Vybrat jiný termín</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skryté, dokud nebudou skutečné recenze. Zobrazení: smazat hidden tady i u odkazu v menu -->
+    <section class="sekce seda" id="hodnoceni" hidden>
+      <div class="obal">
+        <h2 class="odkryt nadpis-ikona">Hodnocení <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.8Z"/></svg></h2>
+        <div class="recenze">
+          <figure class="odkryt"><blockquote>[DOPLNIT SKUTEČNOU RECENZI]</blockquote><figcaption>[JMÉNO ZÁKAZNÍKA]</figcaption></figure>
+          <figure class="odkryt"><blockquote>[DOPLNIT SKUTEČNOU RECENZI]</blockquote><figcaption>[JMÉNO ZÁKAZNÍKA]</figcaption></figure>
+          <figure class="odkryt"><blockquote>[DOPLNIT SKUTEČNOU RECENZI]</blockquote><figcaption>[JMÉNO ZÁKAZNÍKA]</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sekce tmava" id="kontakt">
+      <div class="obal kontakt">
+        <div class="odkryt">
+          <h2 class="nadpis-ikona">Kontakt <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 4.500h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H12l-4.500 4v-4h-3a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z"/></svg></h2>
+          <p>Vyberte si termín online, nebo napište na Instagram.</p>
+        </div>
+        <!-- Doplnit telefon jako <a href="tel:..."> a e-mail jako <a href="mailto:..."> -->
+        <dl class="kontakt-udaje odkryt">
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram (ukázka)</a></dd></div>
+          <div><dt>Rezervace</dt><dd><a href="#rezervace" data-rezervace>Vybrat termín</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="paticka">
+    <div class="obal">
+      <p>© <span id="rok">2026</span> Demo Barber</p>
+      <p>Cvičný projekt. Podnik je vymyšlený, fotky jsou z Pexels.</p>
+    </div>
+  </footer>
+
+  <!-- Stále viditelná lišta s rezervací -->
+  <aside class="lista" aria-label="Rychlá rezervace">
+    <p id="stav"></p>
+    <a class="tlacitko" href="#rezervace" data-rezervace>Rezervovat se</a>
+  </aside>
+
+  <!-- Zvětšená fotka z galerie Cuts -->
+  <dialog class="prohlizec" id="prohlizec" aria-label="Zvětšená fotka">
+    <img id="prohlizec-foto" alt="">
+    <button class="prohlizec-zavrit" type="button" aria-label="Zavřít fotku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <button class="prohlizec-zpet" type="button" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button>
+    <button class="prohlizec-dal" type="button" aria-label="Další fotka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    <p id="prohlizec-pocet"></p>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
